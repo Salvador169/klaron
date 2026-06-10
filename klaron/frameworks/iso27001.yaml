@@ -1,0 +1,32 @@
+# ISO/IEC 27001:2022 Annex A control catalog and check mappings.
+#
+# Annex A control numbering follows ISO/IEC 27001:2022 (aligned with ISO 27002:2022).
+# Note: full ISO 27001 reporting (PDF, evidence pack) is a paid Klaron feature, but
+# the mappings live here in the open-source repo for transparency.
+framework: ISO 27001:2022
+version: "2022"
+controls:
+  - id: "A.5.17"
+    title: "Authentication information"
+    source: "ISO/IEC 27001:2022 Annex A.5.17"
+    checks: [iam_password_policy]
+
+  - id: "A.8.5"
+    title: "Secure authentication"
+    source: "ISO/IEC 27001:2022 Annex A.8.5"
+    checks: [root_mfa_enabled]
+
+  - id: "A.8.15"
+    title: "Logging"
+    source: "ISO/IEC 27001:2022 Annex A.8.15"
+    checks: [cloudtrail_enabled]
+
+  - id: "A.8.20"
+    title: "Network security"
+    source: "ISO/IEC 27001:2022 Annex A.8.20"
+    checks: [s3_public_access_block]
+
+  - id: "A.8.24"
+    title: "Use of cryptography"
+    source: "ISO/IEC 27001:2022 Annex A.8.24"
+    checks: [s3_default_encryption, ebs_encryption_by_default]

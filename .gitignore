@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.env
+
+# Tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Klaron
+*.klaron-report.md
+*.klaron-report.json
+~/.klaron/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

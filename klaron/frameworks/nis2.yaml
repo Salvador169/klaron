@@ -1,0 +1,36 @@
+# NIS2 control catalog and check mappings.
+#
+# Source of truth: Directive (EU) 2022/2555 (NIS2), Article 21(2) cybersecurity
+# risk-management measures, refined by Commission Implementing Regulation (EU)
+# 2024/2690 for the entities in its scope. Each control cites the article/measure
+# so a finding can be defended in front of an auditor.
+#
+# Coverage is reported honestly: a control with no `checks` is shown as
+# "not assessed by Klaron", never silently omitted.
+framework: NIS2
+version: "2022/2555 + Impl. Reg. 2024/2690"
+controls:
+  - id: "art21.2.d"
+    title: "Supply chain & access security — restrict public exposure"
+    source: "NIS2 Art. 21(2)(d); Impl. Reg. 2024/2690 §6 (network security)"
+    checks: [s3_public_access_block]
+
+  - id: "art21.2.e"
+    title: "Security in acquisition, development and maintenance"
+    source: "NIS2 Art. 21(2)(e); Impl. Reg. 2024/2690 §6.7 (configuration mgmt)"
+    checks: []
+
+  - id: "art21.2.f"
+    title: "Policies to assess effectiveness of risk-management measures (logging & monitoring)"
+    source: "NIS2 Art. 21(2)(f); Impl. Reg. 2024/2690 §6.5 (logging)"
+    checks: [cloudtrail_enabled]
+
+  - id: "art21.2.h"
+    title: "Cryptography and, where appropriate, encryption"
+    source: "NIS2 Art. 21(2)(h); Impl. Reg. 2024/2690 §6.8 (cryptography)"
+    checks: [s3_default_encryption, ebs_encryption_by_default]
+
+  - id: "art21.2.i"
+    title: "Access control and identity management"
+    source: "NIS2 Art. 21(2)(i)/(j); Impl. Reg. 2024/2690 §6.2 (identity & access)"
+    checks: [root_mfa_enabled, iam_password_policy]
