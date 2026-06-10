@@ -105,6 +105,30 @@ def scan(
 
 
 @app.command()
+def demo(
+    output_format: Format = typer.Option(Format.markdown, "--format", help="Report format."),
+    output: Optional[Path] = typer.Option(None, "--output", "-o", help="Write report to a file instead of stdout."),
+) -> None:
+    """Scan a fake, in-memory AWS account — see a real report with no credentials."""
+    from klaron.demo import MotoNotInstalled, run_demo
+
+    err.print("[dim]Spinning up a mocked AWS account with sample resources…[/dim]")
+    try:
+        result = run_demo()
+    except MotoNotInstalled as e:
+        err.print(f"[red]{e}[/red]")
+        raise typer.Exit(code=2)
+
+    rendered = json_report.render(result) if output_format == Format.json else markdown.render(result)
+    if output:
+        output.write_text(rendered)
+        err.print(f"[green]Report written to {output}[/green]")
+    else:
+        console.print(rendered) if output_format == Format.json else console.print(rendered, markup=False)
+    err.print("[dim]This was a demo. Run 'klaron scan' against a real account when you have AWS credentials.[/dim]")
+
+
+@app.command()
 def checks() -> None:
     """List all available compliance checks."""
     table = Table(title="Klaron checks")

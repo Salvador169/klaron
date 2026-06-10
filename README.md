@@ -21,6 +21,17 @@ klaron scan --framework nis2
   only the read permissions in [`docs/iam-policy.json`](docs/iam-policy.json).
 - **CI-friendly.** JSON output and `--fail-on-gap` let you gate pipelines on compliance.
 
+## See it in 10 seconds (no AWS account needed)
+
+```bash
+pip install -e ".[demo]"
+klaron demo
+```
+
+`klaron demo` scans a fake, in-memory AWS account seeded with a realistic mix of
+compliant and misconfigured resources, and prints a full NIS2 + ISO 27001 report —
+so you can see exactly what Klaron produces before pointing it at real infrastructure.
+
 ## Install
 
 ```bash

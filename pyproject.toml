@@ -26,6 +26,10 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# Needed to run `klaron demo` / examples/demo.py (mocked AWS).
+demo = [
+    "moto[s3,iam,cloudtrail,ec2]>=5.0",
+]
 dev = [
     "pytest>=8.0",
     "moto[s3,iam,cloudtrail,ec2]>=5.0",
