@@ -17,6 +17,7 @@ venv/
 # Klaron
 *.klaron-report.md
 *.klaron-report.json
+demo-report.md
 ~/.klaron/
 
 # OS / editor
